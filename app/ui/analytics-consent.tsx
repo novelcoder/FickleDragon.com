@@ -12,6 +12,7 @@ import {
   googleConsent,
   isAnalyticsEnabled,
   readConsentCookie,
+  shouldPromptForConsent,
   shouldTrackPageView,
 } from "@/config/analytics.mjs";
 
@@ -92,7 +93,8 @@ export function AnalyticsConsent({ measurementId }: { measurementId: string | nu
   const query = searchParams.toString();
   const pagePath = query ? `${pathname}?${query}` : pathname;
   const analyticsIsEnabled = isAnalyticsEnabled(measurementId, choice);
-  const panelIsOpen = settingsAreOpen || choice === null;
+  const panelIsOpen =
+    settingsAreOpen || (choice === null && shouldPromptForConsent(pathname));
 
   useEffect(() => {
     if (!measurementId || !analyticsIsEnabled) return;

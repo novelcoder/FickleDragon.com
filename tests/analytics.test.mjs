@@ -11,6 +11,7 @@ import {
   googleConsent,
   isAnalyticsEnabled,
   readConsentCookie,
+  shouldPromptForConsent,
   shouldTrackPageView,
   validMeasurementId,
 } from "../config/analytics.mjs";
@@ -86,4 +87,17 @@ test("withdrawal targets only accessible first-party GA cookies", () => {
   assert.ok(deletions.every((value) => value.includes("Secure")));
   assert.ok(deletions.some((value) => value.includes("Domain=fickledragon.com")));
   assert.ok(deletions.every((value) => !value.startsWith("session=")));
+});
+
+test("email landing pages do not open the consent prompt on their own", () => {
+  for (const path of ["/stay-cozy", "/only-bellingwood", "/opt-in-jamie"]) {
+    assert.equal(shouldPromptForConsent(path), false, path);
+    assert.equal(shouldPromptForConsent(`${path}/`), false, `${path}/`);
+  }
+  assert.equal(shouldPromptForConsent("/Stay-Cozy"), false);
+
+  for (const path of ["/", "/catalog", "/privacy", "/stay-cozy-extra", "/books/stay-cozy"]) {
+    assert.equal(shouldPromptForConsent(path), true, path);
+  }
+  assert.equal(shouldPromptForConsent(undefined), true);
 });
