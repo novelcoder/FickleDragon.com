@@ -3,6 +3,23 @@ export const CONSENT_COOKIE_VERSION = "v1";
 export const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
 export const COOKIE_RETENTION_DESCRIPTION = "six months";
 
+// Email-campaign landing pages (#63). Readers arrive from the email on a first
+// visit, and the consent banner would cover the welcome text. These pages do
+// not open the banner on their own; with no saved choice analytics stays off,
+// and the Cookie settings button still lets a reader choose.
+export const CONSENT_PROMPT_EXCLUDED_PATHS = Object.freeze([
+  "/stay-cozy",
+  "/only-bellingwood",
+  "/opt-in-jamie",
+]);
+
+export function shouldPromptForConsent(pathname) {
+  if (typeof pathname !== "string") return true;
+
+  const normalized = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  return !CONSENT_PROMPT_EXCLUDED_PATHS.includes(normalized);
+}
+
 const MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{10}$/;
 
 export function validMeasurementId(value) {
