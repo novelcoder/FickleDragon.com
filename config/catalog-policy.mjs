@@ -1,6 +1,11 @@
 export const PUBLIC_BOOK_STATUSES = new Set(["published", "coming_soon"]);
 
-const EXCLUDED_PUBLIC_SERIES = new Set(["space-troopers"]);
+const EXCLUDED_PUBLIC_SERIES = new Set([
+  "space-troopers",
+  "bawdlin-virtual-world",
+  "familiar-magic",
+  "powered-up",
+]);
 const EXCLUDED_PUBLIC_BOOK_SLUGS = new Set(["flying-saucers-and-chrome-plate"]);
 
 function normalizedSeriesSlug(series) {

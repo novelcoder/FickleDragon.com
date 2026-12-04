@@ -140,3 +140,12 @@ test("JSON-LD serialization neutralizes script-closing markup", () => {
   assert.ok(!serialized.includes("<"));
   assert.match(serialized, /\\u003c\/script>/);
 });
+
+test("Trublood series stay off the public publisher site", () => {
+  for (const slug of ["bawdlin-virtual-world", "familiar-magic", "powered-up"]) {
+    assert.equal(
+      isPublicCatalogBook({ status: "published", slug: "x", series_id: { slug } }),
+      false,
+    );
+  }
+});
