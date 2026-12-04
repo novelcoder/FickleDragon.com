@@ -244,6 +244,6 @@ These record how the pre-launch work was divided.
 - Issue #8 owns final metadata, structured data, sitemap, canonical, robots,
   and indexability implementation.
 - Issue #2 owns legacy redirects after the disposition matrix is approved.
-- The production cutover was carried out under issue #10. WordPress retirement
-  or archive is tracked in issue #11; no decision in this document authorizes it
-  or further production DNS changes.
+- The production cutover was carried out under issue #10, and WordPress is now
+  fully retired. No decision in this document authorizes further production DNS
+  changes.

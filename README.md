@@ -5,10 +5,9 @@ Publishing website at `fickledragon.com`.
 
 The site is live in production. This Next.js app runs on Appwrite Sites and has
 served `fickledragon.com` since it replaced the former WordPress site on
-September 27, 2026. The canonical origin is `https://www.fickledragon.com`;
-Cloudflare redirects the apex domain to it. Post-launch monitoring and the
-retirement or archive of the old WordPress installation are tracked in
-[#11](https://github.com/novelcoder/FickleDragon.com/issues/11).
+September 27, 2026. WordPress is fully retired. The canonical origin is
+`https://www.fickledragon.com`; Cloudflare redirects the apex domain to it. DNS
+is managed in Cloudflare, and `fickledragon.com` mail is on Proton Mail.
 
 This repository is for the publisher site; Jamie McFarlane and Mac Worden remain
 distinct reader-facing author brands.
@@ -97,5 +96,5 @@ Issue #12 was the pre-launch umbrella for deferred scope.
 - Use pull requests for changes to `main`.
 - Treat a merge to `main` as a production release: Appwrite Sites deploys it to
   the live site.
-- Do not change Appwrite settings, hosting, DNS, public URLs, or the old
-  WordPress installation unless an issue explicitly authorizes it.
+- Do not change Appwrite settings, hosting, DNS, or public URLs unless an issue
+  explicitly authorizes it.
