@@ -43,6 +43,7 @@ the author sites.
 | `/contact` | Public contact information and inquiry guidance. |
 | `/rights` | Rights, bookseller, library, reviewer, and media information. |
 | `/privacy` | Privacy, analytics, and cookie disclosures that match actual site behavior. |
+| `/stay-cozy` | Email-campaign landing page (issue #55): confirms a Bellingwood reader chose all Jamie and Bellingwood cozy news. The click is recorded by the email platform, not this page. `noindex`, not in the sitemap or navigation. |
 
 There will be no Fickle Dragon `/news` or `/blog` route. There will initially
 be no internal author or series page. Authors and series are catalog filters;
