@@ -45,6 +45,7 @@ the author sites.
 | `/privacy` | Privacy, analytics, and cookie disclosures that match actual site behavior. |
 | `/stay-cozy` | Email-campaign landing page (issue #55): confirms a Bellingwood reader chose all Jamie and Bellingwood cozy news. The click is recorded by the email platform, not this page. `noindex`, not in the sitemap or navigation. |
 | `/only-bellingwood` | Email-campaign landing page (issue #57): confirms a Bellingwood reader chose Bellingwood news only. Its only outbound link is bellingwoodbooks.com. The click is recorded by the email platform. `noindex`, not in the sitemap or navigation. |
+| `/opt-in-jamie` | Email-campaign landing page (issue #61): confirms a Bellingwood reader chose to stay cozy (Bellingwood and Jamie as Mac Worden) and add Jamie McFarlane's science fiction. It links to bellingwoodbooks.com, macworden.com and jamiemcfarlane.com. The click is recorded by the email platform. `noindex`, not in the sitemap or navigation. |
 
 There will be no Fickle Dragon `/news` or `/blog` route. There will initially
 be no internal author or series page. Authors and series are catalog filters;
