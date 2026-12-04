@@ -15,7 +15,7 @@ const HERO_IMAGE = {
 
 const TITLE = "Welcome to the family";
 const DESCRIPTION =
-  "You're in for all the cozy news from Bellingwood and Jamie: new books, small-town stories, and notes from the writing desk.";
+  "You're in for all the cozy news from Bellingwood and Jamie (as Mac Worden): new books, small-town stories, and notes from the writing desk.";
 
 // Email-campaign destination: kept out of search, the sitemap, and the nav.
 export const metadata: Metadata = {
@@ -67,9 +67,10 @@ export default function StayCozyPage() {
           <Image
             src={HERO_IMAGE.src}
             alt={HERO_IMAGE.alt}
-            fill
+            width={HERO_IMAGE.width}
+            height={HERO_IMAGE.height}
             preload
-            sizes="100vw"
+            sizes="(max-width: 1536px) 100vw, 1536px"
           />
         </div>
 
@@ -78,9 +79,9 @@ export default function StayCozyPage() {
           <h1 id="stay-cozy-heading">Welcome to the family. Pull up a chair.</h1>
           <p className={styles.intro}>
             Thank you for choosing to stay cozy with us. From now on you&apos;ll
-            hear about every new story from both Bellingwood and Jamie: small
-            towns, good neighbors, mysteries worth staying up for, and the people
-            who make a place feel like home.
+            hear about every new story from both Bellingwood and Jamie (as Mac
+            Worden): small towns, good neighbors, mysteries worth staying up
+            for, and the people who make a place feel like home.
           </p>
         </div>
       </section>

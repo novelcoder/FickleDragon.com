@@ -8,21 +8,26 @@
   position: relative;
 }
 
+/* The whole painting, uncropped, at its natural 3:2 shape; never upscaled
+   past its native 1536px width. */
 .heroImage {
-  position: relative;
-  height: clamp(320px, 62vw, 760px);
+  max-width: 1536px;
+  margin: 0 auto;
   background: #c9874a;
 }
 
 .heroImage img {
-  object-fit: cover;
-  object-position: 62% 40%;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .welcome {
   position: relative;
   width: min(880px, calc(100% - 44px));
-  margin: clamp(-150px, -12vw, -56px) auto 0;
+  /* Rests over the bottom edge of the painting: roughly its bottom tenth,
+     less on phones. */
+  margin: clamp(-110px, -7vw, -28px) auto 0;
   padding: clamp(30px, 5vw, 56px);
   color: #fffaf2;
   background: var(--forest);
