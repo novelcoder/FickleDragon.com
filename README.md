@@ -1,13 +1,17 @@
 # Fickle Dragon Publishing
 
-This repository is the authoritative code and project home for the future
-Fickle Dragon Publishing website at `fickledragon.com`.
+This repository is the authoritative code and project home for the Fickle Dragon
+Publishing website at `fickledragon.com`.
 
-The site is currently in planning and non-production development. The existing
-WordPress site remains live and unchanged until the migration, redirect,
-rollback, and launch work is complete and explicitly approved. This repository
-is for the publisher site; Jamie McFarlane and Mac Worden remain distinct
-reader-facing author brands.
+The site is live in production. This Next.js app runs on Appwrite Sites and has
+served `fickledragon.com` since it replaced the former WordPress site on
+September 27, 2026. The canonical origin is `https://www.fickledragon.com`;
+Cloudflare redirects the apex domain to it. Post-launch monitoring and the
+retirement or archive of the old WordPress installation are tracked in
+[#11](https://github.com/novelcoder/FickleDragon.com/issues/11).
+
+This repository is for the publisher site; Jamie McFarlane and Mac Worden remain
+distinct reader-facing author brands.
 
 The authoritative local checkout is:
 
@@ -17,7 +21,7 @@ The authoritative local checkout is:
 
 ## Local development
 
-The non-production homepage prototype uses Next.js, React, and TypeScript.
+The site uses Next.js, React, and TypeScript.
 
 ```bash
 npm install
@@ -38,14 +42,14 @@ on the server. Copy `.env.example` to `.env.local` and provide a server-only
 `NEXT_PUBLIC_` variable.
 
 Indexing is separately controlled by the server-only `SITE_INDEXING_ENABLED`
-variable. Leave it false or unset for local, preview, and staging deployments.
-Set it to the exact value `true` only for the approved production deployment;
-otherwise pages, `robots.txt`, and `sitemap.xml` remain non-indexable.
+variable. Production sets it to the exact value `true`. Leave it false or unset
+for local, preview, and staging deployments; with any other value, pages,
+`robots.txt`, and `sitemap.xml` are non-indexable.
 
-Optional analytics uses the existing Fickle Dragon GA4 property. Set the
-server-only `GA4_MEASUREMENT_ID` to `G-SS2ZB4J95T` in an environment where
-analytics is intentionally enabled. Missing or malformed values disable both
-the Google tag and the consent interface. The browser receives the validated
+Optional analytics uses the existing Fickle Dragon GA4 property. Production sets
+the server-only `GA4_MEASUREMENT_ID` to `G-SS2ZB4J95T`; set it elsewhere only
+where analytics is intentionally enabled. Missing or malformed values disable
+both the Google tag and the consent interface. The browser receives the validated
 ID through the root layout; it is not configured with a `NEXT_PUBLIC_`
 variable.
 
@@ -58,19 +62,19 @@ browser history events** disabled; Google documents that this provider-side
 option can independently emit history page views even when
 `send_page_view: false`, which would duplicate the application events.
 
-The homepage began as the local issue #1 prototype. Issue #6 connects its book
-routes to the shared Appwrite catalog; deployment environments must provide the
-same server-only catalog variable before those routes can run.
+Book routes load from the shared Appwrite catalog, so production and any other
+deployment must provide the server-only `CATALOG_API_KEY`.
 
 `WORDPRESS_SERIES_AND_BOOK_INVENTORY.md` is a dated factual inventory of the
-legacy site's published series and book pages. It is migration reference
-material, not a complete bibliography and not an instruction to change the live
-WordPress site.
+former WordPress site's published series and book pages, taken before launch. It
+is migration reference material, not a complete bibliography.
 
 ## Project plan
 
-GitHub issues are the authoritative plan. Work follows dependency order rather
-than issue-number order:
+GitHub issues are the authoritative plan. The launch sequence below is kept for
+history, in dependency order rather than issue-number order. The site has
+launched; see the issue tracker for current status and later work. Issue #3 was
+closed as not planned, and #9 as superseded by the completed cutover.
 
 1. [#4 Bootstrap the repository and import the current project plans](https://github.com/novelcoder/FickleDragon.com/issues/4)
 2. [#1 Create a non-production code-first MVP with the intended homepage aesthetic](https://github.com/novelcoder/FickleDragon.com/issues/1)
@@ -85,14 +89,13 @@ than issue-number order:
 11. [#10 Execute the approved DNS cutover and launch the Appwrite site](https://github.com/novelcoder/FickleDragon.com/issues/10)
 12. [#11 Monitor the launch and retire or archive WordPress only after stabilization](https://github.com/novelcoder/FickleDragon.com/issues/11)
 
-Issue #12 is a deferred-scope umbrella. Its contents should be promoted into
-focused implementation issues only when they become necessary for launch.
+Issue #12 was the pre-launch umbrella for deferred scope.
 
 ## Workflow
 
 - Associate work with a GitHub issue before creating a branch.
 - Use pull requests for changes to `main`.
-- Keep all work non-production unless a later issue explicitly authorizes a
-  production action.
-- Do not alter WordPress, Appwrite, hosting, DNS, or public URLs as part of
-  repository bootstrap work.
+- Treat a merge to `main` as a production release: Appwrite Sites deploys it to
+  the live site.
+- Do not change Appwrite settings, hosting, DNS, public URLs, or the old
+  WordPress installation unless an issue explicitly authorizes it.
