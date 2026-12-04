@@ -5,8 +5,11 @@ explicitly below.
 
 This document defines the intended role, content ownership, routes, navigation,
 catalog behavior, and legacy-content disposition for the Fickle Dragon
-Publishing website. It is an implementation brief, not authorization to change
-the live WordPress site, public DNS, or production traffic.
+Publishing website. It was written as a pre-launch implementation brief. The
+site has since launched: this Next.js app has served `fickledragon.com` from
+Appwrite Sites since September 27, 2026. This remains a design brief, so not
+every approved route or feature here is necessarily built, and it does not by
+itself authorize changes to hosting or public DNS.
 
 ## Site role
 
@@ -161,8 +164,8 @@ series landing pages.
 ## Blog and legacy posts
 
 Fickle Dragon will not operate an ongoing blog or news archive. Legacy
-WordPress posts are intended to migrate to `jamiemcfarlane.com`; their old URLs
-should redirect directly to the migrated post URLs after migration.
+WordPress posts migrate to `jamiemcfarlane.com`; their old URLs redirect
+directly to the migrated post URLs (issue #17, configured in `config/`).
 
 Legacy WordPress categories and tags are migration metadata, not Fickle Dragon
 routes. Recreate them on the Jamie site only when they remain useful there.
@@ -198,8 +201,7 @@ when those capabilities are introduced.
 
 ## Legacy disposition rules
 
-The full WordPress surface still needs an item-level disposition matrix, using
-these approved defaults:
+Legacy WordPress content is dispositioned using these approved defaults:
 
 | Legacy content | Default destination |
 | --- | --- |
@@ -218,8 +220,8 @@ redirect, archive, retain temporarily, or intentionally remove.
 
 ## Remaining decisions
 
-The architecture is sufficiently defined for route and catalog planning. These
-details remain to be resolved by their implementation work:
+This list was recorded before launch and has not been re-audited; check the
+code and issue tracker before treating an item as open:
 
 - select the analytics provider and consent behavior;
 - approve final company, About, Rights, Contact, and Privacy copy;
@@ -232,12 +234,16 @@ details remain to be resolved by their implementation work:
 
 ## Implementation boundaries
 
-- Issue #3 owns Appwrite Site configuration and non-production domain staging.
+These record how the pre-launch work was divided.
+
+- Issue #3 covered Appwrite Site configuration and domain staging before launch;
+  it was closed as not planned.
 - Issue #6 owns the live Appwrite schema audit, one end-to-end publisher book
   record, and the catalog publishing workflow.
 - Issue #7 owns implementation of About, Contact, Rights, and Privacy.
 - Issue #8 owns final metadata, structured data, sitemap, canonical, robots,
   and indexability implementation.
 - Issue #2 owns legacy redirects after the disposition matrix is approved.
-- No decision in this document authorizes production DNS changes, WordPress
-  retirement, or public cutover.
+- The production cutover was carried out under issue #10. WordPress retirement
+  or archive is tracked in issue #11; no decision in this document authorizes it
+  or further production DNS changes.

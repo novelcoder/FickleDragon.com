@@ -1,5 +1,9 @@
 # SEO and indexability implementation
 
+> **Update:** the site has since launched. This app has served
+> `www.fickledragon.com` from Appwrite Sites since September 27, 2026, with
+> indexing enabled. The authorization note below describes the scope of issue #8.
+
 This document records the repository behavior implemented for GitHub issue #8.
 It does not authorize a production deployment, DNS change, Search Console
 submission, or WordPress retirement.
@@ -53,8 +57,8 @@ Indexing is intentionally opt-in through the server-side
   eligible books from Appwrite.
 
 Local, preview, and Appwrite staging deployments must keep the setting false.
-The production deployment should set it true only as part of the approved
-launch work, when `www.fickledragon.com` serves this application.
+The production deployment, which serves `www.fickledragon.com`, sets it to
+true.
 
 ## Verification
 

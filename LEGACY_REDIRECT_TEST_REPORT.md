@@ -1,5 +1,9 @@
 # Legacy Redirect Test Report
 
+> **Update:** the site launched on September 27, 2026, and these redirects are
+> now served in production. The report below is the pre-launch snapshot and has
+> not been rewritten.
+
 Snapshot date: September 26, 2026
 
 This report covers the approved redirect batches for issues #2 and #17. It is

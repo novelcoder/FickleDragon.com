@@ -1,5 +1,9 @@
 # WordPress Series and Book Inventory
 
+> **Update:** WordPress no longer serves `fickledragon.com`; the Next.js app on
+> Appwrite Sites replaced it on September 27, 2026. This inventory describes the
+> former site as it was on the snapshot date.
+
 Snapshot date: September 19, 2026
 
 ## Scope and sources
